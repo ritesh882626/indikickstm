@@ -1,0 +1,185 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Montserrat:wght@500;600;700;800;900&display=swap");
+@import "tailwindcss";
+
+:root {
+  --cloud: #f5f5f2;
+  --black: #000000;
+  --red: #d1001f;
+  --concrete: #2e2e2e;
+  --ash: #8a8a8a;
+  --stone: #cfcac2;
+}
+
+@theme inline {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Montserrat", system-ui, sans-serif;
+  --color-cloud: #f5f5f2;
+  --color-jet: #000000;
+  --color-energy: #d1001f;
+  --color-concrete: #2e2e2e;
+  --color-ash: #8a8a8a;
+  --color-stone: #cfcac2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  background: var(--cloud);
+}
+
+body {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  min-width: 320px;
+  overflow-x: hidden;
+  background: var(--cloud);
+  color: var(--black);
+  font-family: var(--font-sans);
+}
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--red);
+  color: white;
+}
+
+a,
+button {
+  outline-offset: 4px;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 1.5px solid var(--red);
+}
+
+.container-page {
+  width: min(92vw, 1320px);
+  margin-inline: auto;
+}
+
+.section-pad {
+  padding-block: clamp(4.75rem, 9vw, 8.5rem);
+}
+
+.display-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 6vw, 6rem);
+  line-height: 0.95;
+  font-weight: 900;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 5rem);
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.body-text {
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  line-height: 1.7;
+  color: rgba(0, 0, 0, 0.68);
+}
+
+.label-text {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.mask-line {
+  display: block;
+  overflow: hidden;
+}
+
+.mask-line > span {
+  display: block;
+}
+
+.grain::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  opacity: 0.05;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.5) 0.7px, transparent 0.7px);
+  background-size: 5px 5px;
+}
+
+.snap-scroll {
+  scrollbar-width: none;
+}
+
+.snap-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.marquee {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.marquee-track {
+  display: inline-flex;
+  width: max-content;
+  gap: 0.6em;
+  animation: marquee 28s linear infinite;
+}
+
+.type-caret {
+  display: inline-block;
+  margin-left: 0.04em;
+  color: var(--red);
+  animation: caret 0.9s step-end infinite;
+}
+
+@keyframes caret {
+  50% {
+    border-color: transparent;
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-33.333%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  .marquee-track {
+    transform: none !important;
+  }
+
+  .type-caret {
+    animation: none !important;
+  }
+}
